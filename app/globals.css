@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Breakpoints and tokens mirror the original site's theme. */
+@theme inline {
+  --breakpoint-tablet: 720px;
+  --breakpoint-desktop: 1200px;
+
+  --font-poly: var(--font-poly-face), "Helvetica Neue", Arial, sans-serif;
+  --font-poly-trial: var(--font-poly-face), "Helvetica Neue", Arial, sans-serif;
+  --font-inter: var(--font-inter-face), Arial, sans-serif;
+  --font-inter-display: var(--font-inter-face), Arial, sans-serif;
+  --font-azeret: var(--font-azeret-face), ui-monospace, monospace;
+  --font-azeret-static: var(--font-azeret-face), ui-monospace, monospace;
+  --font-plex-mono: var(--font-azeret-face), ui-monospace, monospace;
+  --font-aspekta: var(--font-inter-face), Arial, sans-serif;
+  --font-instrument-serif: Georgia, serif;
+
+  --color-surface: var(--surface);
+  --color-surface-0: var(--surface-0);
+  --color-surface-5: var(--surface-5);
+  --color-surface-75: var(--surface-75);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-secondary-50: var(--surface-secondary-50);
+  --color-surface-card: var(--surface-card);
+  --color-surface-card-hover: var(--surface-card-hover);
+  --color-surface-card-stroke: var(--surface-card-stroke);
+  --color-ink: var(--ink);
+  --color-ink-5: var(--ink-5);
+  --color-ink-25: var(--ink-25);
+  --color-ink-50: var(--ink-50);
+  --color-ink-75: var(--ink-75);
+  --color-page: var(--page);
+  --color-msg-bubble: var(--msg-bubble);
+  --color-logo-grey: var(--logo-grey);
+  --color-header-hover: var(--header-hover);
+  --color-code-colon: var(--code-colon);
+}
+
+:root {
+  --surface: #fff;
+  --code-colon: #e78016;
+  --ink: #000;
+  --ink-25: #00000040;
+  --ink-50: #00000080;
+  --ink-75: #000000bf;
+  --ink-5: #0000000d;
+  --surface-secondary: #fff;
+  --surface-secondary-50: #eeeeee80;
+  --surface-card: #fff;
+  --surface-card-stroke: #eee;
+  --surface-card-hover: #fff;
+  --surface-5: #0000000d;
+  --surface-0: #fff0;
+  --surface-75: #ffffffbf;
+  --msg-bubble: #202020;
+  --page: #f5f5f7;
+  --logo-grey: #aaa;
+  --header-hover: #ffffff80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #000;
+    --ink: #fff;
+    --ink-25: #ffffff40;
+    --ink-50: #ffffff80;
+    --ink-75: #ffffffbf;
+    --ink-5: #ffffff0d;
+    --surface-secondary: #101010;
+    --surface-secondary-50: #10101080;
+    --surface-card: #101010;
+    --surface-card-stroke: #202020;
+    --surface-card-hover: #161616;
+    --surface-0: #0000;
+    --surface-75: #000000bf;
+    --msg-bubble: #eee;
+    --page: #000;
+    --logo-grey: #fff;
+    --header-hover: #ffffff0d;
+  }
+}
+
+@layer base {
+  :root {
+    -webkit-font-smoothing: antialiased;
+  }
+  body,
+  input,
+  textarea,
+  select,
+  button {
+    font-family: sans-serif;
+    font-size: 12px;
+  }
+  body {
+    background: var(--page);
+  }
+  h1, h2, h3, h4, h5, h6, p {
+    line-height: 1.2em;
+  }
+}
+
+/* Variable-font weight for headings: wght-450, wght-550, ... */
+@utility wght-* {
+  font-variation-settings: "wght" --value(integer);
+}
+
+/* Manrope runs slightly wider than PolySans at medium weights; tighten it a
+   touch wherever the design doesn't set its own tracking so lines wrap where
+   the original's do. */
+.font-poly:is(.wght-500, .wght-550, .wght-600):not([class*="tracking-"]) {
+  letter-spacing: -0.008em;
+}
